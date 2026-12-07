@@ -5,18 +5,31 @@ const gameOverElement = document.getElementById("game-over");
 const finalScoreElement = document.getElementById("final-score");
 
 const restartBtn = document.getElementById("restartBtn");
+const pauseMessage = document.getElementById("pause-message");
 
 
 
-if(!gameBoard){
-    throw new Error ("Game board not found")
+if (!gameBoard) {
+    throw new Error("Game board not found")
 }
 let score = 0;
- if(restartBtn){
- restartBtn.addEventListener("click", handleRestart);
+if (restartBtn) {
+    restartBtn.addEventListener("click", handleRestart);
 }
 
 let isPaused = false;
+
+function updatePauseDisplay(): void {
+    if (!pauseMessage) {
+        return;
+    }
+
+    if (isPaused) {
+        pauseMessage.classList.remove("hidden");
+    } else {
+        pauseMessage.classList.add("hidden");
+    }
+}
 
 function handleRestart(): void {.
 
@@ -44,6 +57,8 @@ function handleRestart(): void {.
     gameOver = false;
     isPaused = false;
 
+    updatePauseDisplay();
+
     drawSnake();
 }
 
@@ -56,18 +71,18 @@ function showGameOver(): void {
 
     gameOverElement.classList.remove("hidden");
     finalScoreElement.textContent = score.toString();
-   
+
 }
 
 function updateScore(): void {
     score += 1;
     if (!scoreElement) {
-    throw new Error("Score element not found");
-}
+        throw new Error("Score element not found");
+    }
     scoreElement.textContent = score.toString();
 }
 
-for(let i=0; i < 400; i++){
+for (let i = 0; i < 400; i++) {
     const cell = document.createElement("div");
     cell.classList.add("cell");
     gameBoard.appendChild(cell)
@@ -96,9 +111,9 @@ let direction: Direction = "right";
 let gameOver = false;
 
 function moveSnake(): void {
-   if (gameOver || isPaused) {
-    return;
-}
+    if (gameOver || isPaused) {
+        return;
+    }
 
     const currentHead = snake[0];
 
@@ -130,23 +145,23 @@ function moveSnake(): void {
     }
 
     const willEat = head.x === food.x && head.y === food.y;
-        const bodyToCheck = willEat ? snake : snake.slice(0, -1);
+    const bodyToCheck = willEat ? snake : snake.slice(0, -1);
 
-        const hitBody = bodyToCheck.some(segment =>
+    const hitBody = bodyToCheck.some(segment =>
         segment.x === head.x && segment.y === head.y
     );
 
-   if (hitBody) {
-    gameOver = true;
-    showGameOver();
-    return;
-}
+    if (hitBody) {
+        gameOver = true;
+        showGameOver();
+        return;
+    }
 
     snake.unshift(head);
 
     if (willEat) {
-    updateScore();
-    generateFood();
+        updateScore();
+        generateFood();
     } else {
         snake.pop();
     }
@@ -156,11 +171,13 @@ function moveSnake(): void {
 
 function handleKeyPress(event: KeyboardEvent): void {
     if (event.code === "Space") {
-    if (!gameOver) {
-        isPaused = !isPaused;
+        if (!gameOver) {
+            isPaused = !isPaused;
+            updatePauseDisplay();
+        }
+
+        return;
     }
-    return;
-}
     if (event.key === "ArrowUp" && direction !== "down") {
         direction = "up";
     } else if (event.key === "ArrowDown" && direction !== "up") {
@@ -181,9 +198,9 @@ function drawSnake(): void {
         throw new Error("Game board not found!");
     }
     Array.from(gameBoard.children).forEach((cell) => {
-    cell.classList.remove("snake-head", "snake-body", "food");
-});
-       
+        cell.classList.remove("snake-head", "snake-body", "food");
+    });
+
     snake.forEach((segment, index) => {
 
         const cellIndex = segment.y * 20 + segment.x;
@@ -203,11 +220,11 @@ function drawSnake(): void {
     });
 
     const foodIndex = food.y * 20 + food.x;
-const foodCell = gameBoard.children[foodIndex];
+    const foodCell = gameBoard.children[foodIndex];
 
-if (foodCell instanceof HTMLElement) {
-    foodCell.classList.add("food");
-}
+    if (foodCell instanceof HTMLElement) {
+        foodCell.classList.add("food");
+    }
 }
 
 function generateFood(): void {
