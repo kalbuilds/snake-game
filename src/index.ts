@@ -8,6 +8,7 @@ const restartBtn = document.getElementById("restartBtn");
 const pauseMessage = document.getElementById("pause-message");
 
 
+let gameInterval: number;
 
 if (!gameBoard) {
     throw new Error("Game board not found")
@@ -18,6 +19,14 @@ if (restartBtn) {
 }
 
 let isPaused = false;
+
+function startGameTimer(): void {
+    clearInterval(gameInterval);
+
+    const speed = Math.max(80, 200 - Math.floor(score / 50) * 20);
+
+    gameInterval = window.setInterval(moveSnake, speed);
+}
 
 function updatePauseDisplay(): void {
     if (!pauseMessage) {
@@ -31,7 +40,7 @@ function updatePauseDisplay(): void {
     }
 }
 
-function handleRestart(): void {.
+function handleRestart(): void {
 
     snake.splice(
         0,
@@ -58,7 +67,7 @@ function handleRestart(): void {.
     isPaused = false;
 
     updatePauseDisplay();
-
+startGameTimer();
     drawSnake();
 }
 
@@ -80,6 +89,8 @@ function updateScore(): void {
         throw new Error("Score element not found");
     }
     scoreElement.textContent = score.toString();
+
+      startGameTimer();
 }
 
 for (let i = 0; i < 400; i++) {
@@ -246,6 +257,6 @@ function generateFood(): void {
     console.log("New food generated:", food.x, food.y);
 }
 
-setInterval(moveSnake, 200);
+startGameTimer();
 
 drawSnake();

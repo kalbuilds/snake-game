@@ -50,8 +50,8 @@ p {
 
 /* Snake */
 .snake-head {
-    background-color: #22c55e;
-    border-radius: 5px;
+    background-color: #95b70f;
+    border-radius: 10px;
 }
 
 .snake-body {
