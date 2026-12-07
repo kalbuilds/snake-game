@@ -97,3 +97,23 @@ p {
 #restartBtn:active {
     transform: scale(0.96);
 }
+
+/* pause and resume */
+
+.pause-message {
+    margin-top: 15px;
+    color: #facc15;
+}
+
+.pause-message h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.pause-message p {
+    color: #aaa;
+}
+
+.hidden {
+    display: none;
+}
