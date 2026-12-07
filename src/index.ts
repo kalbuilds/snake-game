@@ -21,6 +21,11 @@ const snake: Position[] = [
     { x: 8, y: 5 }
 ];
 
+let food: Position = {
+    x: 15,
+    y: 10
+};
+
 type Direction = "up" | "down" | "left" | "right";
 
 let direction: Direction = "right";
@@ -69,6 +74,9 @@ function drawSnake(): void {
     if (!gameBoard) {
         throw new Error("Game board not found!");
     }
+    Array.from(gameBoard.children).forEach((cell) => {
+    cell.classList.remove("snake-head", "snake-body", "food");
+});
        
     snake.forEach((segment, index) => {
 
@@ -87,6 +95,13 @@ function drawSnake(): void {
         }
 
     });
+
+    const foodIndex = food.y * 20 + food.x;
+const foodCell = gameBoard.children[foodIndex];
+
+if (foodCell instanceof HTMLElement) {
+    foodCell.classList.add("food");
+}
 }
 
 setInterval(moveSnake, 200);

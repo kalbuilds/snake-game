@@ -59,3 +59,9 @@ p {
     border-radius: 4px;
 }
 
+/* Food */
+
+.food {
+    background-color: red;
+    border-radius: 50%;
+}
