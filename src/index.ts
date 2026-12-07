@@ -21,12 +21,55 @@ const snake: Position[] = [
     { x: 8, y: 5 }
 ];
 
+type Direction = "up" | "down" | "left" | "right";
+
+let direction: Direction = "right";
+
+function moveSnake(): void {
+    const currentHead = snake[0];
+
+    if (!currentHead) {
+        return;
+    }
+
+    const head: Position = { ...currentHead };
+
+    if (direction === "right") {
+        head.x++;
+    } else if (direction === "left") {
+        head.x--;
+    } else if (direction === "up") {
+        head.y--;
+    } else if (direction === "down") {
+        head.y++;
+    }
+
+    snake.unshift(head);
+    snake.pop();
+
+    drawSnake();
+}
+function handleKeyPress(event: KeyboardEvent): void {
+    if (event.key === "ArrowUp" && direction !== "down") {
+        direction = "up";
+    } else if (event.key === "ArrowDown" && direction !== "up") {
+        direction = "down";
+    } else if (event.key === "ArrowLeft" && direction !== "right") {
+        direction = "left";
+    } else if (event.key === "ArrowRight" && direction !== "left") {
+        direction = "right";
+    }
+}
+
+document.addEventListener("keydown", handleKeyPress);
+
+
 function drawSnake(): void {
 
     if (!gameBoard) {
         throw new Error("Game board not found!");
     }
-
+       
     snake.forEach((segment, index) => {
 
         const cellIndex = segment.y * 20 + segment.x;
@@ -45,5 +88,7 @@ function drawSnake(): void {
 
     });
 }
+
+setInterval(moveSnake, 200);
 
 drawSnake();
