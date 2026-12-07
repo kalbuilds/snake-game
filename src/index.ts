@@ -61,15 +61,28 @@ function moveSnake(): void {
         head.y >= 20
     ) {
         gameOver = true;
-        alert("Game Over!");
-        console.log("Game Over!");
+        alert("Game Over: wall collision!");
+        console.log("Game Over: wall collision!");
+        return;
+    }
+
+    const willEat = head.x === food.x && head.y === food.y;
+        const bodyToCheck = willEat ? snake : snake.slice(0, -1);
+
+        const hitBody = bodyToCheck.some(segment =>
+        segment.x === head.x && segment.y === head.y
+    );
+
+    if (hitBody) {
+        gameOver = true;
+        alert("Game Over: Self collision!");
+        console.log("Game Over: Self collision!");
         return;
     }
 
     snake.unshift(head);
 
-    if (head.x === food.x && head.y === food.y) {
-        console.log("Food eaten!");
+     if (willEat) {
         generateFood();
     } else {
         snake.pop();
