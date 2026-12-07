@@ -23,14 +23,19 @@ const snake: Position[] = [
 
 let food: Position = {
     x: 15,
-    y: 10
+    y: 5
 };
 
 type Direction = "up" | "down" | "left" | "right";
 
 let direction: Direction = "right";
+let gameOver = false;
 
 function moveSnake(): void {
+    if (gameOver) {
+        return;
+    }
+
     const currentHead = snake[0];
 
     if (!currentHead) {
@@ -49,11 +54,30 @@ function moveSnake(): void {
         head.y++;
     }
 
+    if (
+        head.x < 0 ||
+        head.x >= 20 ||
+        head.y < 0 ||
+        head.y >= 20
+    ) {
+        gameOver = true;
+        alert("Game Over!");
+        console.log("Game Over!");
+        return;
+    }
+
     snake.unshift(head);
-    snake.pop();
+
+    if (head.x === food.x && head.y === food.y) {
+        console.log("Food eaten!");
+        generateFood();
+    } else {
+        snake.pop();
+    }
 
     drawSnake();
 }
+
 function handleKeyPress(event: KeyboardEvent): void {
     if (event.key === "ArrowUp" && direction !== "down") {
         direction = "up";
@@ -102,6 +126,25 @@ const foodCell = gameBoard.children[foodIndex];
 if (foodCell instanceof HTMLElement) {
     foodCell.classList.add("food");
 }
+}
+
+function generateFood(): void {
+    let newFood: Position;
+
+    do {
+        newFood = {
+            x: Math.floor(Math.random() * 20),
+            y: Math.floor(Math.random() * 20)
+        };
+    } while (
+        snake.some(segment =>
+            segment.x === newFood.x && segment.y === newFood.y
+        )
+    );
+
+    food = newFood;
+
+    console.log("New food generated:", food.x, food.y);
 }
 
 setInterval(moveSnake, 200);
