@@ -1,26 +1,69 @@
 const gameBoard = document.getElementById("game-board");
-
 const scoreElement = document.getElementById("score");
+
 const gameOverElement = document.getElementById("game-over");
 const finalScoreElement = document.getElementById("final-score");
-
-const scoreDiv =  document.querySelector(".score");
+const scoreDiv = document.querySelector(".score");
 
 const restartBtn = document.getElementById("restartBtn");
 const pauseMessage = document.getElementById("pause-message");
+const bestScoreElement = document.getElementById("best-score");
 
+let bestScore = Number(localStorage.getItem("bestScore")) || 0;
 
+let score = 0;
 let gameInterval: number;
+let isPaused = false;
+
+let direction: Direction = "right";
+let gameOver = false;
+interface Position {
+    x: number;
+    y: number;
+}
+
+const snake: Position[] = [
+    { x: 10, y: 5 },
+    { x: 9, y: 5 },
+    { x: 8, y: 5 },
+];
+
+let food: Position = {
+    x: 15,
+    y: 5,
+};
+
+type Direction = "up" | "down" | "left" | "right";
+
+document.addEventListener("keydown", handleKeyPress);
 
 if (!gameBoard) {
-    throw new Error("Game board not found")
+    throw new Error("Game board not found");
 }
-let score = 0;
+
 if (restartBtn) {
     restartBtn.addEventListener("click", handleRestart);
 }
 
-let isPaused = false;
+for (let i = 0; i < 400; i++) {
+    const cell = document.createElement("div");
+    cell.classList.add("cell");
+    gameBoard.appendChild(cell);
+}
+
+function updateBestScore(): void {
+    if (score > bestScore) {
+        bestScore = score;
+
+        localStorage.setItem("bestScore", bestScore.toString());
+    }
+
+    if (!bestScoreElement) {
+        return;
+    }
+
+    bestScoreElement.textContent = bestScore.toString();
+}
 
 function startGameTimer(): void {
     clearInterval(gameInterval);
@@ -43,18 +86,21 @@ function updatePauseDisplay(): void {
 }
 
 function handleRestart(): void {
-
     snake.splice(
         0,
         snake.length,
         { x: 10, y: 5 },
         { x: 9, y: 5 },
-        { x: 8, y: 5 }
+        { x: 8, y: 5 },
     );
 
     direction = "right";
 
     score = 0;
+
+    if (scoreDiv) {
+        scoreDiv.classList.remove("hidden");
+    }
 
     if (scoreElement) {
         scoreElement.textContent = "0";
@@ -71,9 +117,8 @@ function handleRestart(): void {
     updatePauseDisplay();
     drawSnake();
     startGameTimer();
+    updateBestScore();
 }
-
-
 
 function showGameOver(): void {
     if (!gameOverElement || !finalScoreElement || !scoreDiv) {
@@ -84,6 +129,7 @@ function showGameOver(): void {
     scoreDiv.classList.add("hidden");
     finalScoreElement.textContent = score.toString();
 
+    updateBestScore();
 }
 
 function updateScore(): void {
@@ -93,36 +139,9 @@ function updateScore(): void {
     }
     scoreElement.textContent = score.toString();
 
-      startGameTimer();
+    updateBestScore();
+    startGameTimer();
 }
-
-for (let i = 0; i < 400; i++) {
-    const cell = document.createElement("div");
-    cell.classList.add("cell");
-    gameBoard.appendChild(cell)
-
-}
-
-interface Position {
-    x: number;
-    y: number;
-}
-
-const snake: Position[] = [
-    { x: 10, y: 5 },
-    { x: 9, y: 5 },
-    { x: 8, y: 5 }
-];
-
-let food: Position = {
-    x: 15,
-    y: 5
-};
-
-type Direction = "up" | "down" | "left" | "right";
-
-let direction: Direction = "right";
-let gameOver = false;
 
 function moveSnake(): void {
     if (gameOver || isPaused) {
@@ -147,12 +166,7 @@ function moveSnake(): void {
         head.y++;
     }
 
-    if (
-        head.x < 0 ||
-        head.x >= 20 ||
-        head.y < 0 ||
-        head.y >= 20
-    ) {
+    if (head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20) {
         gameOver = true;
         showGameOver();
         return;
@@ -161,8 +175,8 @@ function moveSnake(): void {
     const willEat = head.x === food.x && head.y === food.y;
     const bodyToCheck = willEat ? snake : snake.slice(0, -1);
 
-    const hitBody = bodyToCheck.some(segment =>
-        segment.x === head.x && segment.y === head.y
+    const hitBody = bodyToCheck.some(
+        (segment) => segment.x === head.x && segment.y === head.y,
     );
 
     if (hitBody) {
@@ -185,20 +199,20 @@ function moveSnake(): void {
 
 function handleKeyPress(event: KeyboardEvent): void {
     if (event.code === "Space") {
-    if (!gameOver) {
-        isPaused = !isPaused;
+        if (!gameOver) {
+            isPaused = !isPaused;
 
-        if (isPaused) {
-            clearInterval(gameInterval);
-        } else {
-            startGameTimer();
+            if (isPaused) {
+                clearInterval(gameInterval);
+            } else {
+                startGameTimer();
+            }
+
+            updatePauseDisplay();
         }
 
-        updatePauseDisplay();
+        return;
     }
-
-    return;
-}
     if (event.key === "ArrowUp" && direction !== "down") {
         direction = "up";
     } else if (event.key === "ArrowDown" && direction !== "up") {
@@ -210,11 +224,7 @@ function handleKeyPress(event: KeyboardEvent): void {
     }
 }
 
-document.addEventListener("keydown", handleKeyPress);
-
-
 function drawSnake(): void {
-
     if (!gameBoard) {
         throw new Error("Game board not found!");
     }
@@ -223,21 +233,17 @@ function drawSnake(): void {
     });
 
     snake.forEach((segment, index) => {
-
         const cellIndex = segment.y * 20 + segment.x;
 
         const cell = gameBoard.children[cellIndex];
 
         if (cell instanceof HTMLElement) {
-
             if (index === 0) {
                 cell.classList.add("snake-head");
             } else {
                 cell.classList.add("snake-body");
             }
-
         }
-
     });
 
     const foodIndex = food.y * 20 + food.x;
@@ -254,12 +260,10 @@ function generateFood(): void {
     do {
         newFood = {
             x: Math.floor(Math.random() * 20),
-            y: Math.floor(Math.random() * 20)
+            y: Math.floor(Math.random() * 20),
         };
     } while (
-        snake.some(segment =>
-            segment.x === newFood.x && segment.y === newFood.y
-        )
+        snake.some((segment) => segment.x === newFood.x && segment.y === newFood.y)
     );
 
     food = newFood;
@@ -270,3 +274,5 @@ function generateFood(): void {
 startGameTimer();
 
 drawSnake();
+
+updateBestScore();
