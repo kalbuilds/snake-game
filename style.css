@@ -1,0 +1,44 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #171717;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-container {
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.score {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+#game-board {
+    width: 400px;
+    height: 400px;
+    background-color:rgb(54, 53, 53);
+    border: 3px solid #787777;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+}
+
+p {
+    margin-top: 15px;
+    color: #aaa;
+}
