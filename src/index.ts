@@ -1,13 +1,61 @@
 const gameBoard = document.getElementById("game-board");
 
 const scoreElement = document.getElementById("score");
+const gameOverElement = document.getElementById("game-over");
+const finalScoreElement = document.getElementById("final-score");
+
+const restartBtn = document.getElementById("restartBtn");
+
 
 
 if(!gameBoard){
     throw new Error ("Game board not found")
 }
 let score = 0;
+ if(restartBtn){
+ restartBtn.addEventListener("click", handleRestart);
+}
 
+
+function handleRestart(): void {.
+    
+    snake.splice(
+        0,
+        snake.length,
+        { x: 10, y: 5 },
+        { x: 9, y: 5 },
+        { x: 8, y: 5 }
+    );
+
+    direction = "right";
+
+    score = 0;
+
+    if (scoreElement) {
+        scoreElement.textContent = "0";
+    }
+
+    generateFood();
+
+    if (gameOverElement) {
+        gameOverElement.classList.add("hidden");
+    }
+    gameOver = false;
+
+    drawSnake();
+}
+
+
+
+function showGameOver(): void {
+    if (!gameOverElement || !finalScoreElement) {
+        return;
+    }
+
+    gameOverElement.classList.remove("hidden");
+    finalScoreElement.textContent = score.toString();
+   
+}
 
 function updateScore(): void {
     score += 1;
@@ -75,8 +123,7 @@ function moveSnake(): void {
         head.y >= 20
     ) {
         gameOver = true;
-        alert("Game Over: wall collision!");
-        console.log("Game Over: wall collision!");
+        showGameOver();
         return;
     }
 
@@ -87,12 +134,11 @@ function moveSnake(): void {
         segment.x === head.x && segment.y === head.y
     );
 
-    if (hitBody) {
-        gameOver = true;
-        alert("Game Over: Self collision!");
-        console.log("Game Over: Self collision!");
-        return;
-    }
+   if (hitBody) {
+    gameOver = true;
+    showGameOver();
+    return;
+}
 
     snake.unshift(head);
 
