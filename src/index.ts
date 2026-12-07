@@ -67,8 +67,8 @@ function handleRestart(): void {
     isPaused = false;
 
     updatePauseDisplay();
-startGameTimer();
     drawSnake();
+    startGameTimer();
 }
 
 
@@ -182,13 +182,20 @@ function moveSnake(): void {
 
 function handleKeyPress(event: KeyboardEvent): void {
     if (event.code === "Space") {
-        if (!gameOver) {
-            isPaused = !isPaused;
-            updatePauseDisplay();
+    if (!gameOver) {
+        isPaused = !isPaused;
+
+        if (isPaused) {
+            clearInterval(gameInterval);
+        } else {
+            startGameTimer();
         }
 
-        return;
+        updatePauseDisplay();
     }
+
+    return;
+}
     if (event.key === "ArrowUp" && direction !== "down") {
         direction = "up";
     } else if (event.key === "ArrowDown" && direction !== "up") {
