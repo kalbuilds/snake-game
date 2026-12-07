@@ -16,9 +16,10 @@ let score = 0;
  restartBtn.addEventListener("click", handleRestart);
 }
 
+let isPaused = false;
 
 function handleRestart(): void {.
-    
+
     snake.splice(
         0,
         snake.length,
@@ -41,6 +42,7 @@ function handleRestart(): void {.
         gameOverElement.classList.add("hidden");
     }
     gameOver = false;
+    isPaused = false;
 
     drawSnake();
 }
@@ -94,9 +96,9 @@ let direction: Direction = "right";
 let gameOver = false;
 
 function moveSnake(): void {
-    if (gameOver) {
-        return;
-    }
+   if (gameOver || isPaused) {
+    return;
+}
 
     const currentHead = snake[0];
 
@@ -153,6 +155,12 @@ function moveSnake(): void {
 }
 
 function handleKeyPress(event: KeyboardEvent): void {
+    if (event.code === "Space") {
+    if (!gameOver) {
+        isPaused = !isPaused;
+    }
+    return;
+}
     if (event.key === "ArrowUp" && direction !== "down") {
         direction = "up";
     } else if (event.key === "ArrowDown" && direction !== "up") {
