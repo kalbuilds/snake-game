@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -80,7 +79,8 @@ p {
 #restartBtn {
     margin-top: 15px;
     padding: 10px 25px;
-    background-color: #22c55e;
+    /* background-color: #22c55e; */
+    background-color: rgb(39, 39, 93);
     color: white;
     border: none;
     border-radius: 6px;
@@ -91,7 +91,7 @@ p {
 }
 
 #restartBtn:hover {
-    background-color: #16a34a;
+    background-color: #4e90d2;
 }
 
 #restartBtn:active {
@@ -116,4 +116,13 @@ p {
 
 .hidden {
     display: none;
+}
+
+/* game over  */
+.game-cover-status{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:5%;
+    margin-bottom: 10px;
 }

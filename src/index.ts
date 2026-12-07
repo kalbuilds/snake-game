@@ -4,6 +4,8 @@ const scoreElement = document.getElementById("score");
 const gameOverElement = document.getElementById("game-over");
 const finalScoreElement = document.getElementById("final-score");
 
+const scoreDiv =  document.querySelector(".score");
+
 const restartBtn = document.getElementById("restartBtn");
 const pauseMessage = document.getElementById("pause-message");
 
@@ -74,11 +76,12 @@ function handleRestart(): void {
 
 
 function showGameOver(): void {
-    if (!gameOverElement || !finalScoreElement) {
+    if (!gameOverElement || !finalScoreElement || !scoreDiv) {
         return;
     }
 
     gameOverElement.classList.remove("hidden");
+    scoreDiv.classList.add("hidden");
     finalScoreElement.textContent = score.toString();
 
 }
