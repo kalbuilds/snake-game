@@ -65,3 +65,35 @@ p {
     background-color: red;
     border-radius: 50%;
 }
+
+/* game over */
+.game-over {
+    margin-top: 20px;
+    color: #ef4444;
+}
+
+.hidden {
+    display: none;
+}
+/* reset button */
+
+#restartBtn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#restartBtn:hover {
+    background-color: #16a34a;
+}
+
+#restartBtn:active {
+    transform: scale(0.96);
+}
