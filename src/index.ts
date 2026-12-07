@@ -1,6 +1,20 @@
 const gameBoard = document.getElementById("game-board");
+
+const scoreElement = document.getElementById("score");
+
+
 if(!gameBoard){
     throw new Error ("Game board not found")
+}
+let score = 0;
+
+
+function updateScore(): void {
+    score += 1;
+    if (!scoreElement) {
+    throw new Error("Score element not found");
+}
+    scoreElement.textContent = score.toString();
 }
 
 for(let i=0; i < 400; i++){
@@ -82,8 +96,9 @@ function moveSnake(): void {
 
     snake.unshift(head);
 
-     if (willEat) {
-        generateFood();
+    if (willEat) {
+    updateScore();
+    generateFood();
     } else {
         snake.pop();
     }
