@@ -42,3 +42,8 @@ p {
     margin-top: 15px;
     color: #aaa;
 }
+
+
+.cell {
+    border: 1px solid #333;
+}
